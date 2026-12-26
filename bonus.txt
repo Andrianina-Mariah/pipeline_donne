@@ -1,0 +1,56 @@
+16-12-26
+pipeline de données: tout les routes jusqu'à l'utilisateur filaux
+passe par des couches, traitements avant d'arriver chez l'utilisateur
+les données:
+    - Standard: utiliser fréquemment
+    -utilisé dans les machine learning pour classification ou prediction
+    - Data WareHouse: un peu de relationnel
+        powerBI: outil routing
+* ingénieur Data
+* data analyst
+    - Big Data
+        traitement simple des données (interrogation)/ impossible à faire car il y a trop de données
+        google: distribuer; map reduce
+        équivalent stack overflow
+        classification: chaque données ont des classe (true, false)
+            modele: ensemble de if/else
+            on prends les données qu'on possède et on utilise un algorithme math
+        source: log serveur, capteur qui envoie beaucoup de donnée
+
+COLLECTE (Ingestion) -> brute
+
+-> générer base sql après excel
+Mysql: id_frs, libelle_frs, adresse_frs, cat_frs(SA, SARL, SARLU), date_naissance, genre
+Postgres: nom, prenom, societe, date_naissance, lieu_naissance, adresse
+Excel: nif, stat, cin, libelle, tel, date_naissance
+
+avec des mêmes noms mais avec des fautes par exemple il manque la dernière lettre sur le nom, même nom mais minuscule, exemple: hazovato et HazovatoSA c'est la même chose
+but: c'est le pipeline
+
+Générer donnée réel
+
+suite: 
+1- on fait ingestion (collecte des donnée)
+on les met dans 1 base (sans transformation ni modif)
+faire une programme java ou python 
+import-> excel / select-> mysql 
+Comment: on le code en python, java ou sql insert into, select si même instance, ou outil
+hors périmètre: les nouveaux données
+dans postgres créer autre schéma, pas seulement la base comme identification mais avec schéma
+
+2- normalisation
+comment on dit que c'est la même fournisseur?
+point important: traitement personne et société pas les mêmes (société visible juste par nom)
+ex: si categorie(cat_frs) existe -> c'est une societe dans fournisseur
+    if societe exist -> c'est societe dans la table personne
+    if nif, stat exist -> libelle = societe dans le xlsx
+
+table dans une base de donnée postgres: typefournisseur (type_frns): 0 pour simple personne et 1 pour societe
+les 3 tables alimentes dans une même source
+
+les traitements: 
+à mettre dans une seule table + type_frns et source
+quand on fait l'insertion on le fait en majuscule
+enlève tout les espaces (upper case) et enlève aussi les accents et caractère spéciale
+    ex: Rakotonarivo   Jean -> RakotonarivoJean
+format date 
