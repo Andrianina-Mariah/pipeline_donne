@@ -1,0 +1,5 @@
+relancer le venv: 
+source venv/bin/activate
+
+le désactiver:
+deactivate
