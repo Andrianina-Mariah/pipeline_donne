@@ -150,3 +150,10 @@ ON raw.fournisseur_mysql,
    raw.fournisseur_excel
 TO pipeline_user;
 
+GRANT SELECT, INSERT, TRUNCATE
+ON public.fournisseur
+TO pipeline_user;
+
+GRANT USAGE, SELECT
+ON SEQUENCE public.fournisseur_id_seq
+TO pipeline_user;
